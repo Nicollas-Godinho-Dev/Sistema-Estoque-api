@@ -5,6 +5,7 @@ import com.nicollas.estoque.service.ProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -32,14 +33,14 @@ public class ProdutoController {
 
     // POST http://localhost:8080/produtos
     @PostMapping
-    public ResponseEntity<Produto> cadastrar(@RequestBody Produto produto) {
+    public ResponseEntity<Produto> cadastrar(@Valid @RequestBody Produto produto) {
         Produto salvo = service.cadastrar(produto);
         return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
     }
 
     // PUT http://localhost:8080/produtos/1
     @PutMapping("/{id}")
-    public Produto atualizar(@PathVariable Long id, @RequestBody Produto produto) {
+    public Produto atualizar(@PathVariable Long id, @Valid @RequestBody Produto produto) {
         return service.atualizar(id, produto);
     }
 

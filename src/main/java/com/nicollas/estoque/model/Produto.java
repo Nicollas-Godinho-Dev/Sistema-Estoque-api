@@ -1,6 +1,11 @@
 package com.nicollas.estoque.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import java.math.BigDecimal;
 
 @Entity
@@ -11,15 +16,21 @@ public class Produto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome do produto é obrigatório.")
     @Column(nullable = false, unique = true, length = 100)
     private String nome;
 
+    @NotNull(message = "O preço é obrigatório.")
+    @Positive(message = "O preço deve ser maior que zero.")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal preco;
 
+    @NotNull(message = "A quantidade é obrigatória.")
+    @Min(value = 0, message = "A quantidade não pode ser negativa.")
     @Column(nullable = false)
     private Integer quantidade;
 
+    @NotBlank(message = "A categoria é obrigatória.")
     @Column(nullable = false, length = 50)
     private String categoria;
 
