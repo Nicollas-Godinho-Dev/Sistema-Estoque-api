@@ -102,9 +102,10 @@ Produto com nome já existente:
 
     {"error":"Já existe um produto com o nome: Mouse Gamer","timestamp":"2026-12-30T12:09:15.771954643Z","status":400}
 
+### Erro de recurso não encontrado (`404 Not Found`)
 ID inexistente:
 
-    {"error":"Produto não encontrado com id: 999","timestamp":"2026-12-30T12:10:35.893785753Z","status":400}
+    {"error":"Produto não encontrado com id: 999","timestamp":"2026-12-30T12:31:07.852662315Z","status":404}
 
 ---
 
