@@ -3,6 +3,7 @@ package com.nicollas.estoque.service;
 import com.nicollas.estoque.model.Produto;
 import com.nicollas.estoque.repository.ProdutoRepository;
 import org.springframework.stereotype.Service;
+import com.nicollas.estoque.exception.ProdutoNaoEncontradoException;
 
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class ProdutoService {
 
     public Produto buscarPorId(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado com id: " + id));
+                .orElseThrow(() -> new ProdutoNaoEncontradoException("Produto não encontrado com id: " + id));
     }
 
     public Produto cadastrar(Produto produto) {
